@@ -18,13 +18,13 @@ on:
           - "180"
           - "240"
           - "345"
-          - "960"
+          - "360"
 
 jobs:
   ubuntu-rdp:
     # Pin a concrete image — ubuntu-latest currently rolls an Ubuntu 26.04
     # pre-release and its runner pool can stall in "queued" for long periods.
-    runs-on: graphide
+    runs-on: ubuntu-latest
     # Customizable timeout: manual trigger uses chosen duration, schedule defaults to 60 min (max: 360 = 6 hours)
     timeout-minutes: ${{ fromJSON(github.event.inputs.session_duration || '60') }}
 
@@ -378,7 +378,7 @@ jobs:
           echo "The tunnel URL will be displayed below:"
           echo ""
           while true; do
-            ssh -p 443 -R0:localhost:3389 -o StrictHostKeyChecking=no -o ServerAliveInterval=30 oxFGa60gzdC+tcp@pro.pinggy.io
+            ssh -p 443 -R0:localhost:3389 -o StrictHostKeyChecking=no -o ServerAliveInterval=30 crfjhd5ooCq+tcp@pro.pinggy.io
             sleep 10
           done
 
